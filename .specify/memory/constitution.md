@@ -1,55 +1,81 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 0.1.0 → 1.0.0
+- Modified principles: All principles were newly defined for this project
+- Added sections: Core Principles, Development Standards, Implementation Guidelines, Governance
+- Removed sections: None (new constitution)
+- Templates requiring updates: ✅ Updated
+- Follow-up TODOs: None
+-->
+# Todo In-Memory Python Console App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development
+All features and implementations must be derived from and aligned with formal specifications. Start with high-level specs, break down into feature-level specs, then implementation specs. All changes must be traceable back to a specification requirement.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Clean Code and PEP 8 Compliance
+Follow PEP 8 style guidelines with meaningful variable and function names. Keep functions small and single-responsibility (SRP). Include docstrings for modules, classes, and functions. Handle errors gracefully and avoid global variables in favor of encapsulation.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Test-First Development (NON-NEGOTIABLE)
+TDD is mandatory: Tests written before implementation, following Red-Green-Refactor cycle. Aim for 80%+ code coverage on core logic. Validate inputs to prevent crashes and ensure idempotency where applicable.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Minimal Dependencies
+Use only standard Python libraries unless absolutely necessary. Prefer built-in modules (sys, os, etc.) over external dependencies. If third-party libraries are needed, add them via UV package manager.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Console-First Interface
+Design for command-line interface with text-based input/output. Support commands like /add, /view, /update, /delete, /mark, /exit. Ensure clear, readable output formatting with consistent status indicators.
 
-### [PRINCIPLE_6_NAME]
+### VI. In-Memory Data Management
+Store all data in memory using appropriate data structures (lists, dictionaries). Do not implement persistent storage in this version. Focus on core CRUD operations and task management functionality.
 
+## Development Standards
 
-[PRINCIPLE__DESCRIPTION]
+### Technology Stack
+- Language: Python 3.13+
+- Package Manager: UV for dependency management and virtual environments
+- Testing: Python's unittest or pytest framework
+- AI Tools: Claude Code for code generation/refinement; Spec-Kit Plus for spec management
+- Environment: Console-only; no web/server components
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### Code Quality Requirements
+- Follow PEP 8 guidelines strictly
+- Include comprehensive docstrings for all modules, classes, and functions
+- Implement proper error handling for invalid inputs and edge cases
+- Maintain small, focused functions with single responsibility
+- Use meaningful variable and function names that clearly express intent
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### Testing Standards
+- Include unit tests in /src/tests/ using Python's unittest or pytest
+- Achieve 80%+ code coverage on core logic
+- Test all five core operations: Add, View, Update, Delete, Mark Complete
+- Validate input handling and error scenarios
+- Ensure idempotency where applicable (e.g., marking complete multiple times)
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Implementation Guidelines
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Core Data Structures
+- Use a Task class with attributes: id (int), title (str), description (str), completed (bool)
+- Use a TodoManager class to handle the list of tasks and operations
+- Implement console loop to accept commands with proper error handling
+- Support error handling for invalid IDs, empty inputs, and out-of-range selections
+
+### Feature Requirements
+- Add Task: Prompt for title and description; assign unique ID; store in memory
+- View Tasks: List all tasks with ID, title, description, and status ([ ] Incomplete, [X] Complete)
+- Update Task: Select by ID; update title or description
+- Delete Task: Remove by ID with confirmation
+- Mark Complete: Toggle completion status by ID
+
+### Architecture Constraints
+- All data stored in memory (no persistent storage)
+- No user authentication required
+- No GUI implementation
+- No advanced features like due dates, priorities, or categories
+- Console-only interaction model
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution serves as the authoritative guide for all development decisions in the Todo In-Memory Python Console App project. All code changes, feature additions, and architectural decisions must align with these principles. Amendments to this constitution require explicit documentation of the change, its rationale, and impact assessment. All pull requests and code reviews must verify compliance with these principles before approval.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-31 | **Last Amended**: 2025-12-31
